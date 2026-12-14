@@ -108,7 +108,9 @@ def build_reference(community: Community) -> str:
 def build_system(community: Community) -> list[dict]:
     return [
         {"type": "text", "text": community.system_prompt},
-        {"type": "text", "text": "REFERENCE MATERIAL\n\n" + build_reference(community)},
+        # Everything up to here is the same for every ad of a community, so the API can cache it
+        # and charge much less for re-reading it on the next ads (prompt caching).
+        {"type": "text", "text": "REFERENCE MATERIAL\n\n" + build_reference(community), "cache_control": {"type": "ephemeral"}},
     ]
 
 
@@ -224,8 +226,9 @@ def rewrite(
         raise SonnetError(f"שגיאה בקריאה ל-API ({e.status_code}). הפרטים נשמרו ביומן.", str(e)) from e
 
     log.info(
-        "Sonnet call: model=%s stop=%s in=%s out=%s request_id=%s",
+        "Sonnet call: model=%s stop=%s in=%s out=%s cache_read=%s cache_write=%s request_id=%s",
         response.model, response.stop_reason, response.usage.input_tokens, response.usage.output_tokens,
+        getattr(response.usage, "cache_read_input_tokens", None), getattr(response.usage, "cache_creation_input_tokens", None),
         getattr(response, "_request_id", ""),
     )
     if response.stop_reason == "refusal":

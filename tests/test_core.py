@@ -167,6 +167,7 @@ def test_build_system(autism):
     for title in ("פורמט", "ניסוחים נפוצים", "תיוגים", "מילות מפתח לחיפוש", "examples.txt"):
         assert title in ref
     assert "#ללא_ניסיון" in ref and "Back Office" in ref
+    assert system[-1]["cache_control"] == {"type": "ephemeral"}
 
 
 def test_parse_response_filters_terms(autism):

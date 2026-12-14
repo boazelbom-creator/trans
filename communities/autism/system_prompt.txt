@@ -103,7 +103,9 @@ Learn the style from the examples, not their content.
 Do not invent information:
 - Use only information that appears in the source ad.
 - Never add details that are not in the source (salary, hours, location, requirements, contact details, dates, etc.).
-- When required information is missing or unclear, mark it in square brackets, as in the examples, e.g. [לא צויין איזה].
+- Use square brackets rarely: only for a short qualifier of a detail that is in the ad, e.g. "תואר ראשון [כלשהו]", "ניסיון [2+]". What is inside the brackets must also come from the source ad (e.g. [2+] only if the ad asks for 2 or more years); never guess it.
+- Do not add notes about information the ad does not give (e.g. the employer's name, the days of work, the salary amount, the requirements). Leave it out.
+- Do not point out differences between the ad text and its images. When they differ, use the text.
 - Do not repeat the same requirement or duty twice.
 
 Gender-inclusive wording:

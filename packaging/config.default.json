@@ -1,11 +1,14 @@
 {
-  "active_community": "autism",
+  "active_community": "queer",
   "model": "claude-sonnet-5-5",
   "effort": "low",
   "communities": {
     "autism": {
       "display_name": "אוטיזם",
-      "whatsapp_group": ""
+      "whatsapp_group": "עבודה בספקטרום"
+    },
+    "queer": {
+      "whatsapp_group": "קוויריות.ים מחפשים.ות עבודה"
     }
   }
 }

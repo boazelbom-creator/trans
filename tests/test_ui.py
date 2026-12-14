@@ -34,7 +34,8 @@ def app():
 
 @pytest.fixture
 def window(app, tmp_path, monkeypatch):
-    shutil.copytree(ROOT / "communities", tmp_path / "communities")
+    # Only the autism folder, so adding a real community does not change what the tests see.
+    shutil.copytree(ROOT / "communities" / "autism", tmp_path / "communities" / "autism")
     shutil.copytree(ROOT / "communities" / "autism", tmp_path / "communities" / "second")
     (tmp_path / "config.json").write_text(json.dumps({
         "active_community": "autism",
